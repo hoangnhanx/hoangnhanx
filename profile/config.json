@@ -1,0 +1,77 @@
+{
+  "identity": {
+    "username": "hoangnhanx",
+    "shortName": "NHAN",
+    "name": "Nguyễn Hoàng Nhân",
+    "role": "Information Security Graduate · SOC Analyst Path · Blue Team",
+    "location": "Ho Chi Minh City, Vietnam",
+    "photo": "profile/assets/avatar.png"
+  },
+  "about": [
+    { "message": "Building SOC triage notes and defensive security labs", "date": "NOW" },
+    { "message": "Learning alert triage, log analysis, Linux and networking", "date": "IN PROGRESS" },
+    { "message": "Published my profile dashboard and learning roadmap", "date": "RECENT" },
+    { "message": "Started documenting a path into cybersecurity", "date": "FOUNDATION" }
+  ],
+  "stack": [
+    { "name": "Linux", "icon": "linux" },
+    { "name": "Windows", "icon": "windows" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Bash", "icon": "gnubash" },
+    { "name": "TCP/IP", "icon": "wireshark" },
+    { "name": "DNS", "icon": "cloudflare" },
+    { "name": "Wireshark", "icon": "wireshark" },
+    { "name": "Nmap", "icon": "nmap" },
+    { "name": "SIEM", "icon": "elastic" },
+    { "name": "Log analysis", "icon": "elasticstack" },
+    { "name": "Git", "icon": "git" },
+    { "name": "GitHub", "icon": "github" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "HTTP", "icon": "httpie" },
+    { "name": "TryHackMe", "icon": "tryhackme" },
+    { "name": "Markdown", "icon": "markdown" }
+  ],
+  "projects": [
+    {
+      "name": "hoangnhanx Profile",
+      "url": "https://github.com/hoangnhanx/hoangnhanx",
+      "description": "My public profile dashboard and security learning roadmap, with practical work gathered in one place.",
+      "language": "Python",
+      "tags": ["GitHub", "Profile", "Active"],
+      "status": "PUBLIC REPO"
+    },
+    {
+      "name": "Network Analysis Lab",
+      "url": "https://github.com/hoangnhanx?tab=repositories",
+      "description": "A planned hands-on lab journal for packet inspection and network investigation fundamentals.",
+      "language": "Wireshark",
+      "tags": ["Network", "Packets", "Planned"],
+      "status": "PLANNED"
+    },
+    {
+      "name": "Blue Team Detection Lab",
+      "url": "https://github.com/hoangnhanx?tab=repositories",
+      "description": "A planned set of small detection exercises with notes on signals, context and investigation.",
+      "language": "Python",
+      "tags": ["Blue Team", "Detection", "Planned"],
+      "status": "PLANNED"
+    },
+    {
+      "name": "Python Security Utilities",
+      "url": "https://github.com/hoangnhanx?tab=repositories",
+      "description": "A planned set of small defensive scripts with documented inputs, outputs and limitations.",
+      "language": "Python",
+      "tags": ["Python", "Defensive", "Planned"],
+      "status": "PLANNED"
+    }
+  ],
+  "links": [
+    { "name": "GitHub", "url": "https://github.com/hoangnhanx", "icon": "github" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/nh%C3%A2n-nguy%E1%BB%85n-2b0a8a459/", "icon": "linkedin" },
+    { "name": "Email", "url": "mailto:nguyenhoangnhanwk@gmail.com", "icon": "mail" }
+  ],
+  "colors": {
+    "light": { "bg": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A", "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"] },
+    "dark": { "bg": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B", "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"] }
+  }
+}

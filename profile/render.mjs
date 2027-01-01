@@ -118,19 +118,19 @@ for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
   const luminance = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 255;
   facePixels.push(luminance < .035 ? 0 : Math.min(5, Math.max(1, Math.ceil(luminance * 5))));
 }
-await saveCard('header', 1280, 420, `${config.identity.name} profile header`, (c, mode) => {
-  let out = rect(18, 18, 1244, 384, c.bg, 14, `fill-opacity=".72"`);
+await saveCard('header', 1280, 480, `${config.identity.name} profile header`, (c, mode) => {
+  let out = rect(18, 18, 1244, 444, c.bg, 14, `fill-opacity=".72"`);
   for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
     const level = facePixels[y * 40 + x];
-    if (level) out += sqCell(30 + x * 10, 10 + y * 10, 8, c.squares[mode === 'light' ? 5 - level : level - 1], y * 40 + x, 2);
+    if (level) out += sqCell(30 + x * 11, 20 + y * 11, 9, c.squares[mode === 'light' ? 5 - level : level - 1], y * 40 + x, 2);
   }
-  out += pixelWord(config.identity.shortName.toUpperCase(), 510, 110, 22, 5, c.squares[4], c);
-  out += `<rect class="glow" x="500" y="90" width="3" height="225" fill="${c.squares[4]}"/>`;
+  out += pixelWord(config.identity.shortName.toUpperCase(), 520, 40, 26, 4, c.squares[4], c);
+  out += `<rect class="glow" x="510" y="34" width="3" height="230" fill="${c.squares[4]}"/>`;
   const roleParts = config.identity.role.split(' · ');
-  out += label(c, 510, 306, roleParts[0].toUpperCase(), 18, c.text);
-  out += label(c, 510, 334, roleParts.slice(1).join(' · ').toUpperCase(), 18, c.text);
-  out += label(c, 510, 372, config.identity.location, 15, c.muted);
-  out += label(c, 510, 401, `@${config.identity.username}  ·  ${statusLabel}`, 11, c.squares[3]);
+  out += label(c, 520, 306, roleParts[0].toUpperCase(), 20, c.text);
+  out += label(c, 520, 342, roleParts.slice(1).join(' · ').toUpperCase(), 20, c.text);
+  out += label(c, 520, 385, config.identity.location, 17, c.muted);
+  out += label(c, 520, 425, `@${config.identity.username}  ·  ${statusLabel}`, 13, c.squares[3]);
   return out;
 });
 

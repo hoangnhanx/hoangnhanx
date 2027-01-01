@@ -134,19 +134,16 @@ await saveCard('header', 1280, 420, `${config.identity.name} profile header`, (c
   return out;
 });
 
-// 2. Commit-message timeline.
-await saveCard('about', 1280, 250, 'About and learning timeline', c => {
-  let out = label(c, 36, 42, 'GIT LOG  --graph  --oneline', 18, c.squares[3]);
+// 2. Personal introduction.
+await saveCard('about', 1280, 250, 'About me introduction', c => {
+  let out = label(c, 36, 44, 'ABOUT ME', 22, c.squares[3]);
   out += label(c, 1242, 42, 'SOC → BLUE TEAM', 12, c.muted, 'text-anchor="end"');
-  const startY = 88;
-  config.about.forEach((entry, i) => {
-    const y = startY + i * 39;
-    out += line(54, y - 11, 54, y + 8, c.squares[2], 2);
-    out += rect(50, y - 4, 8, 8, c.squares[4], 1, `class="sq" style="--delay:${(i * .12).toFixed(2)}s"`);
-    const hash = [...`${entry.message}|${entry.date}`].reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) >>> 0, 7).toString(16).padStart(7, '0').slice(-7);
-    out += label(c, 75, y + 5, hash, 12, c.squares[2]);
-    out += label(c, 165, y + 5, `${entry.message}${i === 0 ? '  (HEAD -> main)' : ''}`, 13, c.text);
-    out += label(c, 1230, y + 5, entry.date, 11, c.muted, 'text-anchor="end"');
+  const startY = 86;
+  config.about.forEach((message, i) => {
+    const y = startY + i * 42;
+    if (i < config.about.length - 1) out += line(52, y, 52, y + 41, c.border, 2);
+    out += rect(47, y - 5, 10, 10, c.squares[4], 2, `class="sq" style="--delay:${(i * .12).toFixed(2)}s"`);
+    out += label(c, 76, y + 6, message, 17, c.text);
   });
   return out;
 });
@@ -273,7 +270,7 @@ await saveCard('footer', 1280, 140, 'Profile card build status', c => {
 });
 
 const altFor = name => ({
-  header: `${config.identity.name} profile header`, about: 'About me commit timeline', stack: 'Security tools and technology stack',
+  header: `${config.identity.name} profile header`, about: 'Personal introduction and SOC to Blue Team focus', stack: 'Security tools and technology stack',
   stats: 'GitHub statistics; sample values are labeled', languages: 'Repository language breakdown; sample values are labeled',
   streak: 'GitHub contribution calendar and streak; sample values are labeled', 'projects-heading': 'Projects and security lab roadmap', footer: 'Profile build status'
 }[name] ?? config.projects[Number(name.match(/^project-(\d+)$/)?.[1]) - 1]?.name ?? config.links.find(link => name === `link-${link.name.toLowerCase()}`)?.name + ' link' ?? name.replaceAll('-', ' '));

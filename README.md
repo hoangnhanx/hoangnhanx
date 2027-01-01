@@ -13,7 +13,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg">
-  <img src="./profile/cards/about-light.svg" width="100%" alt="About me commit timeline">
+  <img src="./profile/cards/about-light.svg" width="100%" alt="Personal introduction and SOC to Blue Team focus">
 </picture>
 
 </p>

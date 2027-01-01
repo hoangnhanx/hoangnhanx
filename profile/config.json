@@ -8,10 +8,10 @@
     "photo": "profile/assets/avatar.png"
   },
   "about": [
-    { "message": "Building SOC triage notes and defensive security labs", "date": "NOW" },
-    { "message": "Learning alert triage, log analysis, Linux and networking", "date": "IN PROGRESS" },
-    { "message": "Published my profile dashboard and learning roadmap", "date": "RECENT" },
-    { "message": "Started documenting a path into cybersecurity", "date": "FOUNDATION" }
+    "Information Security graduate focused on practical SOC foundations.",
+    "Building skills in alert triage, log analysis, Linux and networking.",
+    "Learning through hands-on labs and carefully documented projects.",
+    "Growing toward Blue Team detection and incident response."
   ],
   "stack": [
     { "name": "Linux", "icon": "linux" },

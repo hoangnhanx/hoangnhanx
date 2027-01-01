@@ -1,0 +1,55 @@
+{
+  "identity": {
+    "name": "NGUYEN HOANG NHAN",
+    "fullName": "Nguyễn Hoàng Nhân",
+    "role": "INFORMATION SECURITY",
+    "specialization": "BLUE TEAM",
+    "motto": "LEARNING. BUILDING. DETECTING. DEFENDING.",
+    "github": "github.com/hoangnhanx"
+  },
+  "sections": [
+    {
+      "id": "heroSignals",
+      "title": "SIGNALS",
+      "type": "heroSignals",
+      "items": ["DETECTION ENGINEERING", "INCIDENT RESPONSE", "SECURITY MONITORING"]
+    },
+    {
+      "id": "overview",
+      "title": "SECURITY OVERVIEW",
+      "type": "cards",
+      "items": [
+        {"label": "FOCUS", "value": "BLUE TEAM", "status": "ONLINE"},
+        {"label": "LEARNING", "value": "DETECTION", "status": "ONLINE"},
+        {"label": "LABS", "value": "TRYHACKME", "status": "ONLINE"},
+        {"label": "PROJECTS", "value": "BUILDING", "status": "ONLINE"}
+      ]
+    },
+    {
+      "id": "domains",
+      "title": "SECURITY DOMAINS",
+      "type": "signals",
+      "items": ["BLUE TEAM", "SOC", "DETECTION", "IR", "NETWORK"]
+    },
+    {
+      "id": "arsenal",
+      "title": "TECHNICAL ARSENAL",
+      "type": "bars",
+      "items": [
+        {"label": "LINUX // WINDOWS", "level": 82},
+        {"label": "PYTHON // BASH", "level": 65},
+        {"label": "TCP/IP // DNS", "level": 74},
+        {"label": "WIRESHARK // NMAP", "level": 56},
+        {"label": "SIEM // LOG ANALYSIS", "level": 48},
+        {"label": "GIT // DOCKER", "level": 88}
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "PROJECTS // JOURNEY // CONTACT",
+      "type": "projects",
+      "items": ["SECURITY LAB NOTES", "NETWORK ANALYSIS LAB", "DETECTION ENGINEERING LAB"],
+      "journey": ["TRYHACKME", "LOG ANALYSIS", "BLUE TEAM WORKFLOWS"]
+    }
+  ]
+}

@@ -48,7 +48,7 @@ MONO = "Consolas, 'SF Mono', 'Cascadia Mono', Menlo, 'DejaVu Sans Mono', monospa
 
 # ------------------------------------------------------------------ content
 NAME = "Nguyễn Hoàng Nhân"
-ROLE_MAIN = "Information Security Student"
+ROLE_MAIN = "Information Security"
 ROLE_TEAM = "Blue Team"
 MOTTO = "Learning. Building. Detecting. Defending."
 PHILOSOPHY = "Learning by building practical security labs."
@@ -70,7 +70,7 @@ OVERVIEW = [
 ]
 
 ABOUT = [
-    "I'm an Information Security student passionate about understanding how systems work, "
+    "I'm an Information Security professional focused on understanding how systems work, "
     "identifying security weaknesses, and building practical defensive security skills.",
     "My current focus is Blue Team operations, Detection Engineering, Security Monitoring, "
     "and Incident Response.",

@@ -7,14 +7,14 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets" / "dashboard.gif"
+OUT = ROOT / "assets" / "dashboard-v2.gif"
 CONFIG = json.loads((ROOT / "profile.config.json").read_text(encoding="utf-8"))
 SECTIONS = {section["id"]: section for section in CONFIG["sections"]}
 
 
 def section(name):
     return SECTIONS.get(name, {"items": []})
-S = 2
+S = 3
 W, H = 600, 885
 FRAMES = 20
 RNG = Random(7)
@@ -227,9 +227,9 @@ def make(i):
     y = int((t * H) % H)
     d.line((10, y, 590, y), fill=(56, 189, 248), width=1)
     # Keep pixel geometry crisp while smoothing only the typography edges.
-    return im.resize((W*S, H*S), Image.Resampling.LANCZOS).filter(
-        ImageFilter.UnsharpMask(radius=1.2, percent=125, threshold=3)
-    )
+    # Render at 3x so GitHub's downscale keeps the text crisp. Keep the source
+    # clean and unblurred so pixel geometry and telemetry edges stay sharp.
+    return im.resize((W*S, H*S), Image.Resampling.NEAREST)
 
 
 frames = [make(i) for i in range(FRAMES)]

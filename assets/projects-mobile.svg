@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="312" viewBox="0 0 400 312" role="img" aria-label="Featured projects" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCEEFF"/><stop offset=".55" stop-color="#F0F7FF"/><stop offset="1" stop-color="#E3F4F3"/></linearGradient>
+<linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21B4D6"/><stop offset="1" stop-color="#087FBB"/></linearGradient>
+<radialGradient id="lav"><stop offset="0" stop-color="#D9CEFF"/><stop offset="1" stop-color="#EDE7FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="min"><stop offset="0" stop-color="#BDEBD8"/><stop offset="1" stop-color="#DDF5EB" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#15345A" flood-opacity=".09"/></filter>
+<linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#DCEEFF"/><stop offset="1" stop-color="#B5D8F7"/></linearGradient><linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#D8F5FA"/><stop offset="1" stop-color="#A9E2ED"/></linearGradient><linearGradient id="g-mint" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#DDF5EB"/><stop offset="1" stop-color="#AEE3CD"/></linearGradient><linearGradient id="g-lavender" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#EDE7FF"/><stop offset="1" stop-color="#CFC2FA"/></linearGradient><linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FFF0DB"/><stop offset="1" stop-color="#F8D5A3"/></linearGradient><linearGradient id="g-rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FFE8EE"/><stop offset="1" stop-color="#F7C3D1"/></linearGradient>
+<linearGradient id="sweep" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#21B4D6" stop-opacity=".5"/><stop offset="1" stop-color="#21B4D6" stop-opacity="0"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#087FBB" fill-opacity=".16"/></pattern>
+<style>
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1);opacity:0}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes drift{50%{transform:translate(-36px,22px)}}
+@keyframes twinkle{50%{opacity:.25}}
+@keyframes nudge{50%{transform:translateX(3px)}}
+@keyframes drop{50%{transform:translateY(3px)}}
+@keyframes lit{0%,24%,100%{opacity:0}8%,14%{opacity:1}}
+@keyframes wave{to{transform:translateX(-50%)}}
+.spin{animation:spin 9s linear infinite}
+.ping{animation:ping 4s ease-out infinite;opacity:0}
+.bob{animation:bob 5s ease-in-out infinite}
+.drift{animation:drift 14s ease-in-out infinite}
+.twinkle{animation:twinkle 3.6s ease-in-out infinite}
+.nudge{animation:nudge 1.6s ease-in-out infinite}
+.drop{animation:drop 1.6s ease-in-out infinite}
+.lit{animation:lit 10s ease-in-out infinite;opacity:0}
+.wave{animation:wave 16s linear infinite;transform-box:fill-box}
+.wave.slow{animation-duration:26s}
+.travel{animation:travel 9s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<clipPath id="clip"><rect width="400" height="312" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#clip)"><rect width="400" height="312" fill="url(#bg)"/>
+<rect x="20" y="20" width="360" height="130" rx="18" fill="#FFFFFF" stroke="#B5D8F7" filter="url(#soft)"/><rect x="40" y="40" width="48" height="48" rx="12" fill="#DCEEFF" stroke="#B5D8F7" /><g transform="translate(51.04 51.04) scale(1.0800)" fill="none" stroke="#087FBB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H7a2 2 0 0 1-2-2V5a2 2 0 0 1 1-2zM5 18a2 2 0 0 1 2-2h12M9 7h6"/></g><text x="104" y="62" font-size="20" fill="#15345A" font-weight="700" text-anchor="start">hoangnhanx</text><text x="104" y="84" font-size="13.5" fill="#45617F" font-weight="400" text-anchor="start">Public repository</text><text x="40" y="122" font-size="15.5" fill="#15345A" font-weight="400" text-anchor="start">Personal GitHub Profile</text><rect x="20" y="162" width="360" height="130" rx="18" fill="#DDF5EB" stroke="#7FCBAE" stroke-dasharray="6 6"/><rect x="40" y="182" width="48" height="48" rx="12" fill="#FFFFFF" stroke="#AEE3CD" /><g transform="translate(51.04 193.04) scale(1.0800)" fill="none" stroke="#14805D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></g><text x="104" y="212" font-size="20" fill="#15345A" font-weight="700" text-anchor="start">Security labs</text><text x="40" y="264" font-size="15.5" fill="#15345A" font-weight="400" text-anchor="start">No lab repositories published yet.</text>
+</g><rect x=".5" y=".5" width="399" height="311" rx="23.5" fill="none" stroke="#BEDAF3"/></svg>

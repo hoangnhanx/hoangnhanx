@@ -75,15 +75,15 @@ function iconMarkup(slug, x, y, size, color) {
 }
 function pixelWord(word, x, y, cell, gap, fill, c) {
   const font = {
-    N:['10001','11001','10101','10011','10001','10001','10001'],
-    H:['10001','10001','10001','11111','10001','10001','10001'],
-    A:['01110','10001','10001','11111','10001','10001','10001'],
-    ' ':['00000','00000','00000','00000','00000','00000','00000']
+    N:['1001','1101','1011','1011','1001','1001','1001'],
+    H:['1001','1001','1001','1111','1001','1001','1001'],
+    A:['0110','1001','1001','1111','1001','1001','1001'],
+    ' ':['0000','0000','0000','0000','0000','0000','0000']
   };
   let out = '';
-  const advance = 5 * (cell + gap) + cell;
+  const advance = 4 * (cell + gap) + gap;
   [...word].forEach((_, letterIndex) => {
-    for (let ry = 0; ry < 7; ry++) for (let rx = 0; rx < 5; rx++) {
+    for (let ry = 0; ry < 7; ry++) for (let rx = 0; rx < 4; rx++) {
       const seed = (letterIndex * 37 + ry * 19 + rx * 11) % 17;
       if (seed < 7) out += rect(x + letterIndex * advance + rx * (cell + gap), y + ry * (cell + gap), Math.max(4, cell - 8), Math.max(4, cell - 8), c.squares[0], 2, `opacity=".62" class="sq" style="--delay:${(seed * .09).toFixed(2)}s"`);
     }
@@ -118,19 +118,19 @@ for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
   const luminance = (r * 0.2126 + g * 0.7152 + b * 0.0722) / 255;
   facePixels.push(luminance < .035 ? 0 : Math.min(5, Math.max(1, Math.ceil(luminance * 5))));
 }
-await saveCard('header', 1280, 480, `${config.identity.name} profile header`, (c, mode) => {
-  let out = rect(18, 18, 1244, 444, c.bg, 14, `fill-opacity=".72"`);
+await saveCard('header', 1280, 620, `${config.identity.name} profile header`, (c, mode) => {
+  let out = rect(18, 18, 1244, 584, c.bg, 14, `fill-opacity=".72"`);
   for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
     const level = facePixels[y * 40 + x];
-    if (level) out += sqCell(30 + x * 11, 20 + y * 11, 9, c.squares[mode === 'light' ? 5 - level : level - 1], y * 40 + x, 2);
+    if (level) out += sqCell(20 + x * 12, 70 + y * 12, 11, c.squares[mode === 'light' ? 5 - level : level - 1], y * 40 + x, 2);
   }
-  out += pixelWord(config.identity.shortName.toUpperCase(), 520, 40, 26, 4, c.squares[4], c);
-  out += `<rect class="glow" x="510" y="34" width="3" height="230" fill="${c.squares[4]}"/>`;
+  out += pixelWord(config.identity.shortName.toUpperCase(), 520, 36, 44, 2, c.squares[4], c);
+  out += `<rect class="glow" x="510" y="30" width="3" height="330" fill="${c.squares[4]}"/>`;
   const roleParts = config.identity.role.split(' · ');
-  out += label(c, 520, 306, roleParts[0].toUpperCase(), 20, c.text);
-  out += label(c, 520, 342, roleParts.slice(1).join(' · ').toUpperCase(), 20, c.text);
-  out += label(c, 520, 385, config.identity.location, 17, c.muted);
-  out += label(c, 520, 425, `@${config.identity.username}  ·  ${statusLabel}`, 13, c.squares[3]);
+  out += label(c, 520, 414, roleParts[0].toUpperCase(), 40, c.text);
+  out += label(c, 520, 470, roleParts.slice(1).join(' · ').toUpperCase(), 40, c.text);
+  out += label(c, 520, 527, config.identity.location, 30, c.muted);
+  out += label(c, 520, 578, `@${config.identity.username}  ·  ${statusLabel}`, 18, c.squares[3]);
   return out;
 });
 

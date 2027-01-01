@@ -3,7 +3,7 @@ from math import sin, pi
 from pathlib import Path
 from random import Random
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,7 +37,20 @@ def font(size):
     return ImageFont.load_default()
 
 
-F8, F9, F12, F18, F23 = font(8), font(9), font(12), font(18), font(23)
+def ui_font(size, bold=False):
+    paths = [
+        r"C:\Windows\Fonts\segoeuib.ttf" if bold else r"C:\Windows\Fonts\segoeui.ttf",
+        r"C:\Windows\Fonts\arialbd.ttf" if bold else r"C:\Windows\Fonts\arial.ttf",
+    ]
+    for path in paths:
+        if Path(path).exists():
+            return ImageFont.truetype(path, size)
+    return font(size)
+
+
+# Crisp UI typography with pixel accents reserved for symbols and telemetry.
+F8, F9 = font(8), ui_font(9)
+F12, F18, F23 = ui_font(12, True), ui_font(18, True), ui_font(23, True)
 
 
 def box(d, xy, fill=PANEL, outline=BLUE):
@@ -213,7 +226,10 @@ def make(i):
     d = ImageDraw.Draw(im)
     y = int((t * H) % H)
     d.line((10, y, 590, y), fill=(56, 189, 248), width=1)
-    return im.resize((W*S, H*S), Image.Resampling.NEAREST)
+    # Keep pixel geometry crisp while smoothing only the typography edges.
+    return im.resize((W*S, H*S), Image.Resampling.LANCZOS).filter(
+        ImageFilter.UnsharpMask(radius=1.2, percent=125, threshold=3)
+    )
 
 
 frames = [make(i) for i in range(FRAMES)]

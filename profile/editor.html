@@ -101,7 +101,7 @@ function itemForm(item, index, list) {
     field('Tên', item.name, value => item.name = value),
     field('Mô tả', item.text.join('\n'), value => item.text = lines(value), { area: true, hint: 'Viết nhiều dòng thì mỗi dòng thành một gạch đầu dòng.' }),
     el('div', { className: 'row' },
-      field('Thời gian', item.time, value => item.time = value, { placeholder: '3 months, 2027...' }),
+      field('Thời gian', item.time, value => item.time = value, { placeholder: '2027, Jan to Mar 2027...' }),
       field('Link', item.url, value => item.url = value, { placeholder: 'https://... (có thể bỏ trống)' })),
     mover(list, index, 'card'));
 }

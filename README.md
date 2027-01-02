@@ -14,7 +14,7 @@
 
 - 🎓 Information Security, **FPT University**. Thesis defended.
 - 🎯 Looking for a **SOC analyst** job on a Blue Team.
-- 🧪 Interned for 3 months at **Kỹ Nguyên Số**, building Windows Server and pfSense labs.
+- 🧪 Interned at **Kỹ Nguyên Số**, building Windows Server and pfSense labs.
 - 🔍 I check alerts in **Wazuh** and follow packets in **Wireshark**.
 - 🛠️ Skills: networking, Windows Server, log analysis and pentesting.
 - 🚩 Blue team first, red team later.
@@ -25,7 +25,7 @@
 
 ## Stats 📊
 
-<picture><source media="(max-width: 600px)" srcset="./profile/cards/stats-phone.svg"><img src="./profile/cards/stats.svg" width="100%" alt="3 months of internship. 6 skills. 11 tools and platforms."></picture>
+<picture><source media="(max-width: 600px)" srcset="./profile/cards/stats-phone.svg"><img src="./profile/cards/stats.svg" width="100%" alt="6 skills. 11 tools and platforms. 1 goal: SOC analyst."></picture>
 
 ## Skills 💪
 
@@ -41,7 +41,7 @@
 
 ## Experience 💼
 
-<picture><source media="(max-width: 600px)" srcset="./profile/cards/section-4-phone.svg"><img src="./profile/cards/section-4.svg" width="100%" alt="Intern at Kỹ Nguyên Số. 3 months. Built and worked through practice labs as my main job. Worked with Windows Server. Worked with pfSense, an open-source firewall and router."></picture>
+<picture><source media="(max-width: 600px)" srcset="./profile/cards/section-4-phone.svg"><img src="./profile/cards/section-4.svg" width="100%" alt="Intern at Kỹ Nguyên Số. Built and worked through hands-on labs as my main work. Used Windows Server in those labs. Used pfSense as the firewall and router."></picture>
 
 ## Labs 🧪
 

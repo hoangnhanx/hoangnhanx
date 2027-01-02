@@ -42,7 +42,7 @@ links:
 about:
   - 🎓 Information Security, **FPT University**. Thesis defended.
   - 🎯 Looking for a **SOC analyst** job on a Blue Team.
-  - 🧪 Interned for 3 months at **Kỹ Nguyên Số**, building Windows Server and pfSense labs.
+  - 🧪 Interned at **Kỹ Nguyên Số**, building Windows Server and pfSense labs.
   - 🔍 I check alerts in **Wazuh** and follow packets in **Wireshark**.
   - "🛠️ Skills: networking, Windows Server, log analysis and pentesting."
   - 🚩 Blue team first, red team later.
@@ -51,12 +51,12 @@ about:
 
 # Tối đa 4 con số. Ghi skills, tools hoặc certificates thì tự đếm (bằng 0 thì tự ẩn).
 stats:
-  - number: 3
-    label: months of internship
   - number: skills
     label: skills
   - number: tools
     label: tools and platforms
+  - number: 1
+    label: "goal: SOC analyst"
   - number: certificates
     label: certificates
 
@@ -108,11 +108,10 @@ sections:
     picture: laptop
     items:
       - name: Intern at Kỹ Nguyên Số
-        time: 3 months
         text:
-          - Built and worked through practice labs as my main job.
-          - Worked with Windows Server.
-          - Worked with pfSense, an open-source firewall and router.
+          - Built and worked through hands-on labs as my main work.
+          - Used Windows Server in those labs.
+          - Used pfSense as the firewall and router.
 
   - title: Labs 🧪
     style: cards

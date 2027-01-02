@@ -108,5 +108,5 @@ export async function save(file, alt, draw) {
   const letters = used;
   const faces = await Promise.all(Object.entries(letters).map(([name, value]) => fontFace(name, value)));
   const clipped = radius ? `<clipPath id="page"><rect width="${width}" height="${height}" rx="${radius}"/></clipPath><g clip-path="url(#page)">${body}</g>` : body;
-  await writeFile(file, `<svg xmlns="http://www.w3.org/2000/svg" width="${round(width * scale)}" height="${round(height * scale)}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(alt)}"><style>${faces.join('')}${css}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>${clipped}</svg>`);
+  await writeFile(file, `<svg xmlns="http://www.w3.org/2000/svg" width="${round(width * scale)}" height="${round(height * scale)}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(alt)}"><style>${faces.join('')}${css}</style>${clipped}</svg>`);
 }

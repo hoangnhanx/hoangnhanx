@@ -2,42 +2,7 @@
   "identity": {
     "username": "hoangnhanx"
   },
-  "cat": {
-    "photo": "profile/assets/avatar.png",
-    "crop": {
-      "left": 205,
-      "top": 95,
-      "width": 255,
-      "height": 300
-    },
-    "eyes": [
-      [293, 205],
-      [445, 190]
-    ]
-  },
   "activity": {
     "minContributions": 50
-  },
-  "colors": {
-    "light": {
-      "bg": "#FBF3EC",
-      "chip": "#FFFFFF",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "muted": "#7A5E5A",
-      "accent": "#B80F15",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
-      "portrait": ["#3B070A", "#5E0A0F", "#8C1015", "#C4161C", "#E8474B", "#F58A80", "#F9B5A8"]
-    },
-    "dark": {
-      "bg": "#140A0B",
-      "chip": "#1F1011",
-      "border": "#3A2124",
-      "text": "#FBF3EC",
-      "muted": "#B39B97",
-      "accent": "#FF5A5E",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
-      "portrait": ["#3B070A", "#6B0C11", "#9A1218", "#CF1A20", "#F2484B", "#FF8A80", "#FFD0C4"]
-    }
   }
 }

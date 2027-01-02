@@ -87,21 +87,22 @@ function mover(list, index, what) {
     button('Xuống', () => swap(index + 1), { disabled: index === list.length - 1 }),
     button(`Xóa ${what}`, () => { if (confirm(`Xóa ${what} này?`)) { list.splice(index, 1); redraw(); } }));
 }
-const group = (title, ...children) => el('fieldset', {}, el('legend', { textContent: title }), ...children);
+const group = (title, ...children) => el('fieldset', {}, el('legend', { textContent: title }), ...children.flat());
 
 // ---------- the form ----------
-const statuses = [['', 'Không ghi'], ['Planned', 'Planned (dự định)'], ['In progress', 'In progress (đang làm)'], ['Finished', 'Finished (đã xong)']];
-const newItem = () => ({ name: '', time: '', status: '', url: '', text: [] });
+const styles = [['cards', 'Khung truyện'], ['list', 'Ô kỹ năng'], ['frames', 'Khung bằng treo tường']];
+const pictures = [['', 'Không có'], ['laptop', 'Mèo ngồi laptop'], ['graduate', 'Mèo tốt nghiệp']];
+const numbers = [['', 'Tự gõ số'], ['skills', 'Đếm kỹ năng'], ['tools', 'Đếm công cụ'], ['certificates', 'Đếm chứng chỉ']];
+const newItem = () => ({ name: '', time: '', url: '', text: [] });
+const newSection = (title, style = 'cards', when_empty = '') => ({ title, style, picture: '', when_empty, items: [newItem()] });
 
 function itemForm(item, index, list) {
-  const options = statuses.some(([key]) => key === item.status) ? statuses : [...statuses, [item.status, item.status]];
   return el('div', { className: 'item' },
     field('Tên', item.name, value => item.name = value),
     field('Mô tả', item.text.join('\n'), value => item.text = lines(value), { area: true, hint: 'Viết nhiều dòng thì mỗi dòng thành một gạch đầu dòng.' }),
     el('div', { className: 'row' },
       field('Thời gian', item.time, value => item.time = value, { placeholder: '3 months, 2027...' }),
-      field('Trạng thái', item.status, value => item.status = value, { options })),
-    field('Link', item.url, value => item.url = value, { placeholder: 'https://... (có thể bỏ trống)' }),
+      field('Link', item.url, value => item.url = value, { placeholder: 'https://... (có thể bỏ trống)' })),
     mover(list, index, 'card'));
 }
 function sectionForm(section, index, list) {
@@ -115,7 +116,13 @@ function sectionForm(section, index, list) {
     ? button('Thêm nhóm', () => { section.tools.push({ name: '', tools: [] }); redraw(); })
     : button('Thêm card', () => { section.items.push(newItem()); redraw(); });
   return group(`Mục: ${section.title || 'chưa đặt tên'}`,
-    field('Tên mục', section.title, value => section.title = value), mover(list, index, 'mục'), ...rows, add);
+    field('Tên mục', section.title, value => section.title = value),
+    section.tools ? null : el('div', { className: 'row' },
+      field('Kiểu hiển thị', section.style, value => { section.style = value; draw(); }, { options: styles }),
+      section.style === 'cards' ? field('Hình bên cạnh', section.picture, value => section.picture = value, { options: pictures }) : null),
+    section.style === 'frames' ? field('Câu mèo nói khi chưa có gì', section.when_empty, value => section.when_empty = value, { hint: 'Xóa câu này thì mục ẩn luôn cho tới khi có chứng chỉ.' }) : null,
+    mover(list, index, 'mục'),
+    !section.tools && !section.items.length && !section.when_empty ? el('small', { textContent: 'Mục này đang ẩn vì chưa có gì. Bấm Thêm card để điền.' }) : null, ...rows, add);
 }
 function draw() {
   const photo = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp' });
@@ -131,14 +138,29 @@ function draw() {
   $('form').replaceChildren(
     group('Thông tin chính',
       field('Họ tên', state.name, value => state.name = value),
-      field('Chữ pixel lớn', state.short_name, value => state.short_name = value.toUpperCase(), { hint: 'Không dấu, tối đa 6 chữ cái.', maxLength: 6 }),
-      field('Chức danh', state.roles.join('\n'), value => state.roles = lines(value), { area: true, hint: 'Tối đa 2 dòng.' }),
-      field('Nơi ở', state.location, value => state.location = value),
-      el('label', {}, 'Ảnh', el('small', { textContent: own ? 'Đang dùng ảnh của bạn.' : 'Đang dùng con mèo. Chọn ảnh vuông, rõ mặt để thay.' }), photo),
+      el('label', {}, 'Ảnh', el('small', { textContent: own ? 'Đang dùng ảnh của bạn.' : 'Đang dùng con mèo. Chọn ảnh rõ mặt để thay.' }), photo),
       own ? button('Dùng lại con mèo', () => { newPhoto = null; state.photo = ''; redraw(); }) : null),
+    group('Truyện tranh đầu trang',
+      field('Câu hỏi dưới tên', state.banner.question, value => state.banner.question = value),
+      field('Chuyên môn', state.banner.tagline, value => state.banner.tagline = value),
+      el('div', { className: 'row' },
+        field('Khung 2', state.banner.calm, value => state.banner.calm = value),
+        field('Khung 3', state.banner.alert, value => state.banner.alert = value, { hint: 'Ngắn thôi, 1 chữ là đẹp.' })),
+      field('Câu kết', state.banner.ending, value => state.banner.ending = value, { hint: 'Chữ giữa **hai dấu sao** thì to và màu xanh.' })),
     group('Giới thiệu',
-      field('Các đoạn văn', state.about.join('\n\n'), value => state.about = lines(value), { area: true, hint: 'Mỗi dòng là một đoạn. Đặt chữ giữa **hai dấu sao** để in đậm.' })),
-    group('Nút liên hệ',
+      field('Các dòng', state.about.join('\n'), value => state.about = lines(value), { area: true, hint: 'Mỗi dòng là một gạch đầu dòng. Đặt chữ giữa **hai dấu sao** để in đậm.' })),
+    group('Con số',
+      ...state.stats.map((entry, i) => {
+        const counted = numbers.some(([key]) => key && key === entry.number);
+        return el('div', { className: 'item' },
+          el('div', { className: 'row' },
+            field('Lấy số từ', counted ? entry.number : '', value => { entry.number = value; draw(); }, { options: numbers }),
+            counted ? null : field('Số', entry.number, value => entry.number = value)),
+          field('Chữ bên dưới', entry.label, value => entry.label = value),
+          mover(state.stats, i, 'số'));
+      }),
+      state.stats.length < 4 ? button('Thêm số', () => { state.stats.push({ number: '', label: '' }); redraw(); }) : null),
+    group('Nút liên hệ', el('small', { textContent: 'Nút nào chưa có link thì tự ẩn.' }),
       ...state.links.map((link, i) => el('div', { className: 'item' },
         el('div', { className: 'row' },
           field('Tên', link.name, value => link.name = value),
@@ -147,14 +169,14 @@ function draw() {
       button('Thêm nút', () => { state.links.push({ name: '', url: '' }); redraw(); })),
     ...state.sections.map(sectionForm),
     group('Thêm mục mới', el('div', { className: 'add' },
-      button('Chứng chỉ', () => { state.sections.push({ title: 'Certificates', items: [newItem()] }); redraw(); }),
-      button('Dự án', () => { state.sections.push({ title: 'Projects', items: [newItem()] }); redraw(); }),
-      button('Mục khác', () => { state.sections.push({ title: '', items: [newItem()] }); redraw(); }),
+      button('Chứng chỉ', () => { state.sections.push(newSection('Certificates 🏆', 'frames')); redraw(); }),
+      button('Dự án', () => { state.sections.push(newSection('Projects 🚀')); redraw(); }),
+      button('Mục khác', () => { state.sections.push(newSection('')); redraw(); }),
       button('Nhóm công cụ', () => { state.sections.push({ title: 'Tools', tools: [{ name: '', tools: [] }] }); redraw(); }))));
 }
 
 // ---------- preview ----------
-const pageStyle = ':root{color-scheme:light dark}body{max-width:846px;margin:24px auto;padding:0 16px;font:16px/1.5 system-ui,sans-serif;background:light-dark(#fff,#0d1117);color:light-dark(#1f2328,#f0f6fc)}p{margin:0 0 16px}h3{margin:24px 0 16px;font-size:20px}img{max-width:100%;vertical-align:middle}';
+const pageStyle = ':root{color-scheme:light dark}body{max-width:846px;margin:24px auto;padding:0 16px;font:16px/1.5 system-ui,sans-serif;background:light-dark(#fff,#0d1117);color:light-dark(#1f2328,#f0f6fc)}p{margin:0 0 16px}h2{margin:24px 0 16px;padding-bottom:5px;font-size:24px;border-bottom:1px solid light-dark(#d1d9e0b3,#3d444db3)}ul{margin:0 0 16px;padding-left:2em}li+li{margin-top:4px}img{max-width:100%;vertical-align:middle}';
 function changed() {
   dirty = true;
   if (publishing) return;

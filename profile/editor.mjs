@@ -29,14 +29,16 @@ class Problem extends Error {} // a message meant for the person, not a bug
 async function toYaml(form, photo) {
   const document = parseDocument(await readFile(contentFile, 'utf8'));
   const filled = object => Object.fromEntries(Object.entries(object).filter(([, value]) => value !== '' && value !== undefined));
-  const item = ({ name, time, status, url, text }) => filled({ name, time, status, url, text: text.length > 1 ? text : text[0] });
+  const item = ({ name, time, url, text }) => filled({ name, time, url, text: text.length > 1 ? text : text[0] });
   const values = {
-    name: form.name, short_name: form.short_name, roles: form.roles, location: form.location, photo: photo || null, about: form.about,
-    links: form.links.map(({ name, url }) => filled({ name, url })),
+    name: form.name, banner: form.banner, photo: photo || null,
+    links: form.links.filter(({ name, url }) => name || url).map(({ name, url }) => ({ name, url })),
+    about: form.about, stats: form.stats.filter(({ number, label }) => number || label).map(({ number, label }) => ({ number: /^\d+$/.test(number) ? Number(number) : number, label })),
     sections: form.sections.map(section => section.tools
       ? { title: section.title, tools: Object.fromEntries(section.tools.map(group => [group.name, group.tools])) }
-      : { title: section.title, items: section.items.map(item) })
+      : { ...filled({ title: section.title, style: section.style, picture: section.picture, when_empty: section.when_empty }), items: section.items.map(item).filter(entry => Object.keys(entry).length) })
   };
+  const notes = (document.get('sections')?.items ?? []).map(section => [section.get('title'), section.commentBefore, section.spaceBefore]);
   for (const [key, value] of Object.entries(values)) {
     const old = document.get(key, true), node = document.createNode(value);
     if (old?.comment) node.comment = old.comment;
@@ -44,8 +46,13 @@ async function toYaml(form, photo) {
     if (old?.spaceBefore) node.spaceBefore = true;
     document.set(key, node);
   }
-  for (const section of document.get('sections').items) for (const group of section.get('tools')?.items ?? []) group.value.flow = true;
-  return document.toString({ lineWidth: 0 });
+  for (const section of document.get('sections').items) {
+    const note = notes.find(([title]) => title === section.get('title'));
+    if (note) section.commentBefore = note[1]; // the help written above a section
+    section.spaceBefore = note?.[2] ?? true;
+    for (const group of section.get('tools')?.items ?? []) group.value.flow = true;
+  }
+  return document.toString({ lineWidth: 0, nullStr: '', flowCollectionPadding: false });
 }
 
 // Saves an uploaded picture again as a small JPEG, which also drops the location data phones add.
@@ -70,9 +77,11 @@ async function preview({ form, newPhoto }) {
 }
 
 const toHtml = markdown => markdown.split(/\n{2,}/).map(block => {
-  if (block.startsWith('### ')) return `<h3>${block.slice(4)}</h3>`;
-  if (/^<(p>|!--)/.test(block)) return block;
-  return `<p>${block.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`;
+  const bold = value => value.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  if (block.startsWith('## ')) return `<h2>${block.slice(3)}</h2>`;
+  if (block.startsWith('- ')) return `<ul>${block.split('\n').map(entry => `<li>${bold(entry.slice(2))}</li>`).join('')}</ul>`;
+  if (/^<(br|!--)/.test(block)) return block;
+  return `<p>${bold(block)}</p>`;
 }).join('\n');
 
 const showAt = async (commit, path) => { try { return await git('show', `${commit}:${path}`); } catch { return null; } };
@@ -126,7 +135,7 @@ let queue = Promise.resolve(); // one at a time: they share files
 
 const server = createServer(async (request, response) => {
   const send = (status, body, type = 'application/json') => {
-    response.writeHead(status, { 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-store', 'x-frame-options': 'SAMEORIGIN' });
+    response.writeHead(status, { 'content-type': type === 'image/png' ? type : `${type}; charset=utf-8`, 'cache-control': 'no-store', 'x-frame-options': 'SAMEORIGIN' });
     response.end(type === 'application/json' ? JSON.stringify(body) : body);
   };
   const host = `127.0.0.1:${server.address().port}`;
@@ -139,7 +148,7 @@ const server = createServer(async (request, response) => {
       return send(200, (await readFile(resolve(root, 'profile/editor.html'), 'utf8')).replace('"%%DATA%%"', () => data), 'text/html');
     }
     if (request.method === 'GET' && pathname.startsWith('/cards/')) {
-      return send(200, await readFile(resolve(work, 'profile/cards', basename(pathname))), 'image/svg+xml');
+      return send(200, await readFile(resolve(work, 'profile/cards', basename(pathname))), pathname.endsWith('.png') ? 'image/png' : 'image/svg+xml');
     }
     const action = request.method === 'POST' && pathname.startsWith('/api/') && Object.hasOwn(actions, pathname.slice(5)) && actions[pathname.slice(5)];
     if (!action) return send(404, { error: 'Not found' });

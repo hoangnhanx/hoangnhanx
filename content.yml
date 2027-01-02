@@ -1,10 +1,12 @@
 # ============================================================
 #  NỘI DUNG PROFILE. Chỉ cần sửa file này, không đụng vào code.
 #
-#  Sửa trên GitHub: mở file này > bấm cây bút > sửa > Commit changes.
+#  Dễ nhất: bấm đúp "Sua profile.bat" trên máy, sửa rồi bấm Update.
+#  Hoặc trên GitHub: mở file này > bấm cây bút > sửa > Commit changes.
 #  Chờ khoảng 1-2 phút, profile tự vẽ lại.
 #
 #  Lưu ý:
+#   - Chỗ nào chưa có thì cứ để trống, nó tự ẩn.
 #   - Giữ nguyên khoảng trắng đầu dòng (dùng dấu cách, không dùng Tab).
 #   - Dòng bắt đầu bằng # là ghi chú, không hiện lên profile.
 #   - Câu có dấu hai chấm (:) hoặc dấu # thì đặt trong "ngoặc kép".
@@ -12,47 +14,98 @@
 # ============================================================
 
 name: Nguyễn Hoàng Nhân
-short_name: NHAN            # chữ pixel lớn, không dấu, tối đa 6 chữ cái
-roles:                      # tối đa 2 dòng
-  - Information Security Graduate
-  - Future SOC Analyst · Blue Team
-location: Ho Chi Minh City, Vietnam
 
-# Để trống thì dùng con mèo. Khi có ảnh của bạn: tải ảnh vuông vào
-# profile/assets/ rồi ghi đường dẫn, ví dụ: profile/assets/me.jpg
+# Chữ trong truyện tranh ở đầu trang. Chữ giữa **hai dấu sao** thì to và màu xanh.
+banner:
+  question: Attack, or false alarm?
+  tagline: Blue Team, SOC, logs
+  calm: Quiet night...
+  alert: Alert!
+  ending: It was just **Windows** being **Windows.**
+
+# Để trống thì dùng con mèo. Có ảnh của bạn thì chọn trong "Sua profile.bat",
+# hoặc tải ảnh vào profile/assets/ rồi ghi đường dẫn, ví dụ: profile/assets/me.jpg
 photo:
 
-# Mỗi dòng có dấu - là một đoạn. **chữ** là in đậm.
-about:
-  - "Hi, I'm Nhân. I studied Information Security at **FPT University**. Thesis: defended. Diploma: still loading."
-  - "I'm looking for my first **SOC analyst** role. I like the defending side because I like the analysis: something looks odd, and I want to know what happened, where it started, and whether it's an attack or just Windows being Windows."
-  - "So far I've built labs with Windows Server and pfSense during an internship, read logs in Wazuh, and picked through packets in Wireshark. I've also taken a CCNA course, and I'm now studying Windows Server (MCSA), the ELK Stack and pentesting."
-  - "Blue team is where I'm starting. I'm learning pentesting alongside it, because it's easier to catch an attack when you know how it's done, and red team is where I'd like to go deeper later on."
-  - "The cat is not me. I don't have a good photo yet, and the cat is funnier anyway."
-
+# Nút nào chưa có link thì tự ẩn.
 links:
   - name: LinkedIn
     url: https://www.linkedin.com/in/nh%C3%A2n-nguy%E1%BB%85n-2b0a8a459/
   - name: Email
     url: mailto:nguyenhoangnhanwk@gmail.com
-#  - name: TryHackMe
-#    url: https://tryhackme.com/p/TEN_CUA_BAN
+  - name: GitHub
+    url: https://github.com/hoangnhanx
+  - name: TryHackMe
+    url: ""
+
+# Mỗi dòng có dấu - là một gạch đầu dòng. **chữ** là in đậm.
+about:
+  - 🎓 Information Security, **FPT University**. Thesis defended.
+  - 🎯 Looking for a **SOC analyst** job on a Blue Team.
+  - 🧪 Interned for 3 months at **Kỹ Nguyên Số**, building Windows Server and pfSense labs.
+  - 🔍 I check alerts in **Wazuh** and follow packets in **Wireshark**.
+  - "🛠️ Skills: networking, Windows Server, log analysis and pentesting."
+  - 🚩 Blue team first, red team later.
+  - 📍 Ho Chi Minh City, Vietnam.
+  - 😼 The cat is not me. It is just better at photos.
+
+# Tối đa 4 con số. Ghi skills, tools hoặc certificates thì tự đếm (bằng 0 thì tự ẩn).
+stats:
+  - number: 3
+    label: months of internship
+  - number: skills
+    label: skills
+  - number: tools
+    label: tools and platforms
+  - number: certificates
+    label: certificates
 
 # ------------------------------------------------------------
 #  CÁC MỤC. Thứ tự ở đây là thứ tự trên profile.
-#  Mục nào không có gì bên trong thì tự ẩn.
 #
-#  Mục dạng card dùng "items". Mỗi card có:
-#     name:    tên                          (bắt buộc)
-#     text:    mô tả, một câu hoặc nhiều dòng bắt đầu bằng dấu -   (có thể bỏ)
-#     time:    thời gian, ví dụ 2027        (có thể bỏ)
-#     status:  Planned, In progress, Done   (có thể bỏ)
-#     url:     link khi bấm vào card        (có thể bỏ)
+#  style:       list = ô kỹ năng, cards = khung truyện, frames = khung bằng treo tường
+#  picture:     laptop hoặc graduate = thêm con mèo bên cạnh  (có thể bỏ)
+#  when_empty:  câu mèo nói khi chưa có chứng chỉ nào. Xóa câu này thì mục ẩn luôn.
+#  items:       mỗi cái có name (bắt buộc), text, time, url   (có thể bỏ)
 #
-#  Mục dạng công cụ dùng "tools". Icon tự tìm theo tên.
+#  Mục công cụ dùng "tools". Icon tự tìm theo tên.
 # ------------------------------------------------------------
 sections:
-  - title: Experience
+  - title: Skills 💪
+    style: list
+    items:
+      - name: Networking
+        text: CCNA, routing, switching
+      - name: Windows Server
+        text: MCSA, administration
+      - name: Log analysis
+        text: Wazuh, ELK Stack
+      - name: Packet analysis
+        text: Wireshark
+      - name: Firewall
+        text: pfSense
+      - name: Pentest
+        text: CyberJutsu
+
+  - title: Tools 🧰
+    tools:
+      Security: [Wazuh, Wireshark, Elastic Stack, pfSense, Nmap, TryHackMe]
+      Systems: [Windows Server, Linux, Docker, Python, Bash]
+
+  # Thêm chứng chỉ: xóa [] ở dòng items rồi viết như mẫu dưới.
+  #    items:
+  #      - name: Tên chứng chỉ
+  #        text: Nơi cấp
+  #        time: 2027
+  #        url: https://link-xac-minh
+  - title: Certificates 🏆
+    style: frames
+    when_empty: Reserved for the **good ones.**
+    items: []
+
+  - title: Experience 💼
+    style: cards
+    picture: laptop
     items:
       - name: Intern at Kỹ Nguyên Số
         time: 3 months
@@ -61,58 +114,26 @@ sections:
           - Worked with Windows Server.
           - Worked with pfSense, an open-source firewall and router.
 
-  - title: Courses
+  - title: Labs 🧪
+    style: cards
     items:
-      - name: CCNA
-        text: Networking fundamentals, routing and switching. Course finished, exam not taken.
-        status: Finished
-      - name: MCSA
-        text: Windows Server administration.
-        status: In progress
-      - name: Pentesting at CyberJutsu
-        text: Learning how attacks work, so I know what to look for when defending.
-        status: In progress
-      - name: ELK Stack
-        text: "Elasticsearch, Logstash and Kibana: collecting, searching and visualising logs."
-        status: In progress
+      - name: Logs in Wazuh
+        text: "Logs from many machines in one place. Every alert gets the same question: is this real?"
+      - name: Packets in Wireshark
+        text: Logs tell you what a machine says happened. Packets show what was actually sent.
+      - name: Rooms on TryHackMe
+        text: Hands-on security practice, in a safe place to break things.
 
-  - title: What I've practised
-    items:
-      - name: Reading logs with Wazuh
-        text: "An open-source SIEM: it collects logs from many machines and raises alerts. I use it to practise the core SOC question: is this alert real?"
-      - name: Reading packets with Wireshark
-        text: "Capturing traffic and following it packet by packet. Logs tell you what a machine says happened; packets show what was actually sent."
-      - name: Guided labs on TryHackMe
-        text: Hands-on rooms where I practise security skills in a safe place to break things.
+  # Chưa có dự án nên mục này đang ẩn. Thêm một cái vào items là nó hiện.
+  - title: Projects 🚀
+    style: cards
+    items: []
 
-  - title: Toolbox
-    tools:
-      Hands-on: [Wazuh, Wireshark, pfSense, Windows Server]
-      Practising on: [TryHackMe]
-      Still learning: [ELK Stack, Linux, Python, Bash, Nmap, Docker]
-      Networking: [TCP/IP, Routing, Switching, DNS, HTTP]
-
-  - title: Next labs
-    items:
-      - name: Mini SOC at home
-        status: Planned
-        text:
-          - Windows Server behind a pfSense firewall, with both sending logs to Wazuh.
-          - Cause some suspicious activity on purpose, then find it in the alerts.
-          - Write up each case, including what I missed.
-      - name: Packet case notes
-        status: Planned
-        text: "Short write-ups of packet captures in Wireshark: what I saw, what I checked, what I concluded."
-
-  - title: Education
+  - title: Education 🎓
+    style: cards
+    picture: graduate
     items:
       - name: FPT University
-        text: Information Security. Thesis defended, waiting for the diploma.
-
-  # Có chứng chỉ thì xóa dấu # ở đầu các dòng dưới (giữ khoảng trắng):
-  # - title: Certificates
-  #   items:
-  #     - name: Tên chứng chỉ
-  #       text: Nơi cấp
-  #       time: 2027
-  #       url: https://link-xac-minh
+        text:
+          - Information Security.
+          - Thesis defended.

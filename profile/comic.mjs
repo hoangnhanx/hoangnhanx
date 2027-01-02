@@ -173,7 +173,7 @@ export function listCard(items, phone) {
 export function toolsCard(groups, phone) {
   const { width, radius } = pageSize(phone), size = phone ? 16 : 14.5, h = phone ? 36 : 34, right = width - 22, side = phone ? 14 : 11, gap = phone ? 10 : 8;
   const indent = phone ? 22 : 40 + Math.min(200, Math.max(...groups.map(group => widthOf('comic', group.name, 22, SPACING))));
-  let y = 26, body = '';
+  let y = 26, body = '', index = 0;
   for (const group of groups) {
     if (phone) { body += text('comic', 22, y + 16, group.name, fit('comic', group.name, 22, 370), RED, SPACED); y += 28; }
     else body += text('comic', 24, y + 25, group.name, fit('comic', group.name, 22, 200, SPACING), RED, SPACED);
@@ -181,13 +181,15 @@ export function toolsCard(groups, phone) {
     for (const tool of group.tools) {
       const path = iconFor(tool), inset = path ? side + 23 : side, w = inset + widthOf('text', tool, size) + side;
       if (x > indent && x + w > right) { x = indent; y += h + 10; }
-      body += rect(x + 2.5, y + 2.5, w, h, INK) + rect(x, y, w, h, '#fff', 0, ink(2)) + (path ? logo(path, x + side - 2, y + h / 2 - 8.5, 17, BLUE) : '') + text('text', x + inset, y + h / 2 + 5.5, tool, size, INK);
+      body += rect(x + 2.5, y + 2.5, w, h, INK) + `<g class="hop" style="animation-delay:${round(index * .28)}s">${rect(x, y, w, h, '#fff', 0, ink(2))}<rect class="flash" x="${round(x + 1)}" y="${y + 1}" width="${round(w - 2)}" height="${h - 2}" fill="${YELLOW}" opacity="0" style="animation-delay:${round(index++ * .28)}s"/>` + (path ? logo(path, x + side - 2, y + h / 2 - 8.5, 17, BLUE) : '') + text('text', x + inset, y + h / 2 + 5.5, tool, size, INK) + '</g>';
       x += w + gap;
     }
     y += h + (phone ? 18 : 14);
   }
   const height = y + (phone ? 6 : 10);
-  return { width, height, radius, body: `${rect(0, 0, width, height, PAPER)}${rect(MARGIN, MARGIN, width - MARGIN * 2, height - MARGIN * 2, 'none', 0, ink(4))}${body}` };
+  // The tools jump one after another, off their own shadow.
+  const css = `.hop,.flash{animation:hop ${round(Math.max(3, index * .28 + .8))}s ease-in-out infinite}.flash{animation-name:flash}@keyframes hop{0%,22%,100%{transform:none}7%{transform:translate(-3px,-7px) rotate(-.6deg)}14%{transform:translate(1px,1px)}}@keyframes flash{0%,24%,100%{opacity:0}7%,12%{opacity:1}}.hop{transform-box:fill-box;transform-origin:center}`;
+  return { width, height, radius, css, body: `${rect(0, 0, width, height, PAPER)}${rect(MARGIN, MARGIN, width - MARGIN * 2, height - MARGIN * 2, 'none', 0, ink(4))}${body}` };
 }
 
 // ---------- 6. cards (experience, labs, projects, education) ----------

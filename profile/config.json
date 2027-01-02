@@ -1,77 +1,43 @@
 {
   "identity": {
-    "username": "hoangnhanx",
-    "shortName": "NHAN",
-    "name": "Nguyễn Hoàng Nhân",
-    "role": "Information Security Graduate · SOC Analyst Path · Blue Team",
-    "location": "Ho Chi Minh City, Vietnam",
-    "photo": "profile/assets/avatar.png"
+    "username": "hoangnhanx"
   },
-  "about": [
-    "Information Security graduate focused on practical SOC foundations.",
-    "Building skills in alert triage, log analysis, Linux and networking.",
-    "Learning through hands-on labs and carefully documented projects.",
-    "Growing toward Blue Team detection and incident response."
-  ],
-  "stack": [
-    { "name": "Linux", "icon": "linux" },
-    { "name": "Windows", "icon": "windows" },
-    { "name": "Python", "icon": "python" },
-    { "name": "Bash", "icon": "gnubash" },
-    { "name": "TCP/IP", "icon": "wireshark" },
-    { "name": "DNS", "icon": "cloudflare" },
-    { "name": "Wireshark", "icon": "wireshark" },
-    { "name": "Nmap", "icon": "nmap" },
-    { "name": "SIEM", "icon": "elastic" },
-    { "name": "Log analysis", "icon": "elasticstack" },
-    { "name": "Git", "icon": "git" },
-    { "name": "GitHub", "icon": "github" },
-    { "name": "Docker", "icon": "docker" },
-    { "name": "HTTP", "icon": "httpie" },
-    { "name": "TryHackMe", "icon": "tryhackme" },
-    { "name": "Markdown", "icon": "markdown" }
-  ],
-  "projects": [
-    {
-      "name": "hoangnhanx Profile",
-      "url": "https://github.com/hoangnhanx/hoangnhanx",
-      "description": "My public profile dashboard and security learning roadmap, with practical work gathered in one place.",
-      "language": "Python",
-      "tags": ["GitHub", "Profile", "Active"],
-      "status": "PUBLIC REPO"
+  "cat": {
+    "photo": "profile/assets/avatar.png",
+    "crop": {
+      "left": 205,
+      "top": 95,
+      "width": 255,
+      "height": 300
     },
-    {
-      "name": "Network Analysis Lab",
-      "url": "https://github.com/hoangnhanx?tab=repositories",
-      "description": "A planned hands-on lab journal for packet inspection and network investigation fundamentals.",
-      "language": "Wireshark",
-      "tags": ["Network", "Packets", "Planned"],
-      "status": "PLANNED"
-    },
-    {
-      "name": "Blue Team Detection Lab",
-      "url": "https://github.com/hoangnhanx?tab=repositories",
-      "description": "A planned set of small detection exercises with notes on signals, context and investigation.",
-      "language": "Python",
-      "tags": ["Blue Team", "Detection", "Planned"],
-      "status": "PLANNED"
-    },
-    {
-      "name": "Python Security Utilities",
-      "url": "https://github.com/hoangnhanx?tab=repositories",
-      "description": "A planned set of small defensive scripts with documented inputs, outputs and limitations.",
-      "language": "Python",
-      "tags": ["Python", "Defensive", "Planned"],
-      "status": "PLANNED"
-    }
-  ],
-  "links": [
-    { "name": "GitHub", "url": "https://github.com/hoangnhanx", "icon": "github" },
-    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/nh%C3%A2n-nguy%E1%BB%85n-2b0a8a459/", "icon": "linkedin" },
-    { "name": "Email", "url": "mailto:nguyenhoangnhanwk@gmail.com", "icon": "mail" }
-  ],
+    "eyes": [
+      [293, 205],
+      [445, 190]
+    ]
+  },
+  "activity": {
+    "minContributions": 50
+  },
   "colors": {
-    "light": { "bg": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "muted": "#7A5E5A", "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"] },
-    "dark": { "bg": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "muted": "#A98F8B", "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"] }
+    "light": {
+      "bg": "#FBF3EC",
+      "chip": "#FFFFFF",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "accent": "#B80F15",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "portrait": ["#3B070A", "#5E0A0F", "#8C1015", "#C4161C", "#E8474B", "#F58A80", "#F9B5A8"]
+    },
+    "dark": {
+      "bg": "#140A0B",
+      "chip": "#1F1011",
+      "border": "#3A2124",
+      "text": "#FBF3EC",
+      "muted": "#B39B97",
+      "accent": "#FF5A5E",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "portrait": ["#3B070A", "#6B0C11", "#9A1218", "#CF1A20", "#F2484B", "#FF8A80", "#FFD0C4"]
+    }
   }
 }

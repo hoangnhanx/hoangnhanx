@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sửa profile</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f2,#120b0c);--panel:light-dark(#fff,#1b1213);--line:light-dark(#e6d5cf,#3a2528);--text:light-dark(#1e0b0c,#f8efe9);--muted:light-dark(#74595a,#b39b97);--accent:light-dark(#b80f15,#ff6a6d);--fill:#b80f15;--page:light-dark(#fff,#0d1117)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;min-height:64px;padding:10px 24px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:18px;margin:0}
+#status{flex:1;color:var(--muted);white-space:pre-line}
+#status.bad{color:var(--accent);font-weight:600}
+main{display:grid;grid-template-columns:minmax(380px,1fr) minmax(420px,1.15fr);align-items:start}
+form{padding:24px;min-width:0}
+fieldset{margin:0 0 20px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0}
+legend{padding:0;float:left;width:100%;font-size:16px;font-weight:650;margin-bottom:12px}
+legend+*{clear:both}
+label{display:block;margin-bottom:12px;font-weight:550}
+small{display:block;color:var(--muted);font-weight:400}
+input,textarea,select{width:100%;margin-top:4px;padding:8px 10px;font:inherit;font-weight:400;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+textarea{resize:vertical;field-sizing:content;min-height:42px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{font:inherit;padding:7px 12px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+#update{padding:10px 26px;font-weight:650;color:#fff;background:var(--fill);border-color:var(--fill)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.item{padding:14px 0 4px;border-top:1px solid var(--line)}
+.tools{display:flex;gap:6px;margin-bottom:12px}
+.tools button{padding:3px 9px;font-size:13px;color:var(--muted)}
+.add{display:flex;flex-wrap:wrap;gap:8px}
+aside{position:sticky;top:64px;height:calc(100vh - 64px);padding:24px 24px 24px 0;display:flex;flex-direction:column;gap:10px}
+iframe{flex:1;width:100%;margin:0 auto;border:1px solid var(--line);border-radius:12px;background:var(--page)}
+iframe.phone{width:412px}
+[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+@media(max-width:900px){main{display:block}aside{position:static;height:80vh;padding:0 24px 24px}header{flex-wrap:wrap}}
+</style>
+<header>
+  <h1>Sửa profile</h1>
+  <div id="status" role="status"></div>
+  <button id="update" type="button">Update</button>
+</header>
+<main>
+  <form id="form" autocomplete="off"></form>
+  <aside>
+    <div class="add"><button type="button" id="wide" aria-pressed="true">Máy tính</button><button type="button" id="phone" aria-pressed="false">Điện thoại</button></div>
+    <iframe id="view" title="Xem trước profile"></iframe>
+  </aside>
+</main>
+<script>
+const { token, content: state } = "%%DATA%%";
+const $ = id => document.getElementById(id);
+let newPhoto = null, dirty = false, timer, latest = 0, publishing = false;
+
+// ---------- small helpers ----------
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.filter(child => child !== null));
+  return node;
+};
+const say = (message, bad = false) => { $('status').textContent = message; $('status').className = bad ? 'bad' : ''; };
+async function call(action, body) {
+  let response;
+  try { response = await fetch(`/api/${action}`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-editor-token': token }, body: JSON.stringify(body) }); }
+  catch { throw new Error('Mất kết nối với chương trình. Cửa sổ đen có đang mở không?'); }
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error);
+  return result;
+}
+const lines = value => value.split('\n').map(line => line.trim()).filter(Boolean);
+const commas = value => value.split(',').map(part => part.trim()).filter(Boolean);
+
+function field(label, value, save, { hint, area, options, ...props } = {}) {
+  const input = el(options ? 'select' : area ? 'textarea' : 'input', props);
+  if (options) for (const [key, name] of options) input.append(el('option', { value: key, textContent: name }));
+  input.value = value ?? '';
+  input.addEventListener('input', () => { save(input.value.trim()); changed(); });
+  return el('label', {}, label, hint ? el('small', { textContent: hint }) : null, input);
+}
+const button = (name, act, props = {}) => el('button', { type: 'button', textContent: name, onclick: act, ...props });
+const redraw = () => { draw(); changed(); };
+function mover(list, index, what) {
+  const swap = to => { [list[index], list[to]] = [list[to], list[index]]; redraw(); };
+  return el('div', { className: 'tools' },
+    button('Lên', () => swap(index - 1), { disabled: index === 0 }),
+    button('Xuống', () => swap(index + 1), { disabled: index === list.length - 1 }),
+    button(`Xóa ${what}`, () => { if (confirm(`Xóa ${what} này?`)) { list.splice(index, 1); redraw(); } }));
+}
+const group = (title, ...children) => el('fieldset', {}, el('legend', { textContent: title }), ...children);
+
+// ---------- the form ----------
+const statuses = [['', 'Không ghi'], ['Planned', 'Planned (dự định)'], ['In progress', 'In progress (đang làm)'], ['Finished', 'Finished (đã xong)']];
+const newItem = () => ({ name: '', time: '', status: '', url: '', text: [] });
+
+function itemForm(item, index, list) {
+  const options = statuses.some(([key]) => key === item.status) ? statuses : [...statuses, [item.status, item.status]];
+  return el('div', { className: 'item' },
+    field('Tên', item.name, value => item.name = value),
+    field('Mô tả', item.text.join('\n'), value => item.text = lines(value), { area: true, hint: 'Viết nhiều dòng thì mỗi dòng thành một gạch đầu dòng.' }),
+    el('div', { className: 'row' },
+      field('Thời gian', item.time, value => item.time = value, { placeholder: '3 months, 2027...' }),
+      field('Trạng thái', item.status, value => item.status = value, { options })),
+    field('Link', item.url, value => item.url = value, { placeholder: 'https://... (có thể bỏ trống)' }),
+    mover(list, index, 'card'));
+}
+function sectionForm(section, index, list) {
+  const rows = section.tools
+    ? section.tools.map((entry, i) => el('div', { className: 'item' },
+        field('Tên nhóm', entry.name, value => entry.name = value),
+        field('Công cụ', entry.tools.join(', '), value => entry.tools = commas(value), { area: true, hint: 'Cách nhau bằng dấu phẩy. Logo tự tìm theo tên.' }),
+        mover(section.tools, i, 'nhóm')))
+    : section.items.map(itemForm);
+  const add = section.tools
+    ? button('Thêm nhóm', () => { section.tools.push({ name: '', tools: [] }); redraw(); })
+    : button('Thêm card', () => { section.items.push(newItem()); redraw(); });
+  return group(`Mục: ${section.title || 'chưa đặt tên'}`,
+    field('Tên mục', section.title, value => section.title = value), mover(list, index, 'mục'), ...rows, add);
+}
+function draw() {
+  const photo = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp' });
+  photo.addEventListener('change', () => {
+    const [file] = photo.files;
+    if (!file) return;
+    if (file.size > 20e6) return say('Ảnh quá lớn, tối đa 20 MB.', true);
+    const reader = new FileReader();
+    reader.onload = () => { newPhoto = reader.result; redraw(); };
+    reader.readAsDataURL(file);
+  });
+  const own = newPhoto || state.photo;
+  $('form').replaceChildren(
+    group('Thông tin chính',
+      field('Họ tên', state.name, value => state.name = value),
+      field('Chữ pixel lớn', state.short_name, value => state.short_name = value.toUpperCase(), { hint: 'Không dấu, tối đa 6 chữ cái.', maxLength: 6 }),
+      field('Chức danh', state.roles.join('\n'), value => state.roles = lines(value), { area: true, hint: 'Tối đa 2 dòng.' }),
+      field('Nơi ở', state.location, value => state.location = value),
+      el('label', {}, 'Ảnh', el('small', { textContent: own ? 'Đang dùng ảnh của bạn.' : 'Đang dùng con mèo. Chọn ảnh vuông, rõ mặt để thay.' }), photo),
+      own ? button('Dùng lại con mèo', () => { newPhoto = null; state.photo = ''; redraw(); }) : null),
+    group('Giới thiệu',
+      field('Các đoạn văn', state.about.join('\n\n'), value => state.about = lines(value), { area: true, hint: 'Mỗi dòng là một đoạn. Đặt chữ giữa **hai dấu sao** để in đậm.' })),
+    group('Nút liên hệ',
+      ...state.links.map((link, i) => el('div', { className: 'item' },
+        el('div', { className: 'row' },
+          field('Tên', link.name, value => link.name = value),
+          field('Link', link.url, value => link.url = value, { placeholder: 'https://... hoặc mailto:...' })),
+        mover(state.links, i, 'nút'))),
+      button('Thêm nút', () => { state.links.push({ name: '', url: '' }); redraw(); })),
+    ...state.sections.map(sectionForm),
+    group('Thêm mục mới', el('div', { className: 'add' },
+      button('Chứng chỉ', () => { state.sections.push({ title: 'Certificates', items: [newItem()] }); redraw(); }),
+      button('Dự án', () => { state.sections.push({ title: 'Projects', items: [newItem()] }); redraw(); }),
+      button('Mục khác', () => { state.sections.push({ title: '', items: [newItem()] }); redraw(); }),
+      button('Nhóm công cụ', () => { state.sections.push({ title: 'Tools', tools: [{ name: '', tools: [] }] }); redraw(); }))));
+}
+
+// ---------- preview ----------
+const pageStyle = ':root{color-scheme:light dark}body{max-width:846px;margin:24px auto;padding:0 16px;font:16px/1.5 system-ui,sans-serif;background:light-dark(#fff,#0d1117);color:light-dark(#1f2328,#f0f6fc)}p{margin:0 0 16px}h3{margin:24px 0 16px;font-size:20px}img{max-width:100%;vertical-align:middle}';
+function changed() {
+  dirty = true;
+  if (publishing) return;
+  clearTimeout(timer);
+  timer = setTimeout(show, 700);
+}
+async function show() {
+  const turn = ++latest;
+  if (!publishing) say('Đang vẽ bản xem trước...');
+  try {
+    const { html } = await call('preview', { form: state, newPhoto });
+    if (turn !== latest) return;
+    const view = $('view'), scroll = view.contentWindow?.scrollY ?? 0;
+    view.onload = () => view.contentWindow.scrollTo(0, scroll);
+    view.srcdoc = `<!doctype html><meta charset="utf-8"><base target="_blank"><style>${pageStyle}</style>${html}`;
+    if (!publishing) say(dirty ? 'Có thay đổi chưa đưa lên GitHub.' : 'Sửa bên trái, xem trước bên phải.');
+  } catch (error) { if (turn === latest && !publishing) say(error.message, true); }
+}
+for (const [id, other] of [['wide', 'phone'], ['phone', 'wide']]) $(id).onclick = () => {
+  $('view').className = id;
+  $(id).setAttribute('aria-pressed', true);
+  $(other).setAttribute('aria-pressed', false);
+};
+
+// ---------- update ----------
+$('update').onclick = async () => {
+  clearTimeout(timer);
+  publishing = true;
+  $('update').disabled = true;
+  $('form').inert = true;
+  say('Đang đẩy lên GitHub...');
+  let sent;
+  try {
+    sent = await call('publish', { form: state, newPhoto });
+    dirty = false;
+    if (sent.commit) { state.photo = sent.photo; newPhoto = null; draw(); }
+  } catch (error) { say(error.message, true); }
+  publishing = false;
+  $('update').disabled = false;
+  $('form').inert = false;
+  if (sent?.unchanged) say('Không có gì mới để đưa lên.');
+  if (sent?.commit) watch(sent.commit);
+};
+async function watch(commit) {
+  const note = message => { if (!dirty && !publishing) say(message); };
+  note('Đã đẩy lên. GitHub đang vẽ lại card, thường mất 1-2 phút...');
+  for (let i = 0; i < 20; i++) {
+    await new Promise(done => setTimeout(done, 10_000));
+    const { state: result } = await call('progress', { commit }).catch(() => ({ state: 'unknown' }));
+    if (result === 'done') return note('Xong! Mở trang GitHub của bạn để xem. Chưa thấy đổi thì nhấn Ctrl+F5.');
+    if (result === 'failed') return say('Đã đẩy nội dung lên nhưng GitHub vẽ card bị lỗi. Xem tab Actions trong repo.', true);
+  }
+  note('Đã đẩy lên. Chưa biết GitHub vẽ xong chưa, bạn mở trang profile xem thử nhé.');
+}
+addEventListener('beforeunload', event => { if (dirty) event.preventDefault(); });
+
+draw();
+show();
+</script>
+</html>

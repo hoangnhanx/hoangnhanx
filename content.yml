@@ -1,0 +1,118 @@
+# ============================================================
+#  NỘI DUNG PROFILE. Chỉ cần sửa file này, không đụng vào code.
+#
+#  Sửa trên GitHub: mở file này > bấm cây bút > sửa > Commit changes.
+#  Chờ khoảng 1-2 phút, profile tự vẽ lại.
+#
+#  Lưu ý:
+#   - Giữ nguyên khoảng trắng đầu dòng (dùng dấu cách, không dùng Tab).
+#   - Dòng bắt đầu bằng # là ghi chú, không hiện lên profile.
+#   - Câu có dấu hai chấm (:) hoặc dấu # thì đặt trong "ngoặc kép".
+#   - Lỡ gõ sai thì profile giữ nguyên bản cũ, không bị hỏng.
+# ============================================================
+
+name: Nguyễn Hoàng Nhân
+short_name: NHAN            # chữ pixel lớn, không dấu, tối đa 6 chữ cái
+roles:                      # tối đa 2 dòng
+  - Information Security Graduate
+  - Future SOC Analyst · Blue Team
+location: Ho Chi Minh City, Vietnam
+
+# Để trống thì dùng con mèo. Khi có ảnh của bạn: tải ảnh vuông vào
+# profile/assets/ rồi ghi đường dẫn, ví dụ: profile/assets/me.jpg
+photo:
+
+# Mỗi dòng có dấu - là một đoạn. **chữ** là in đậm.
+about:
+  - "Hi, I'm Nhân. I studied Information Security at **FPT University**. Thesis: defended. Diploma: still loading."
+  - "I'm looking for my first **SOC analyst** role. I like the defending side because I like the analysis: something looks odd, and I want to know what happened, where it started, and whether it's an attack or just Windows being Windows."
+  - "So far I've built labs with Windows Server and pfSense during an internship, read logs in Wazuh, and picked through packets in Wireshark. I've also taken a CCNA course, and I'm now studying Windows Server (MCSA), the ELK Stack and pentesting."
+  - "Blue team is where I'm starting. I'm learning pentesting alongside it, because it's easier to catch an attack when you know how it's done, and red team is where I'd like to go deeper later on."
+  - "The cat is not me. I don't have a good photo yet, and the cat is funnier anyway."
+
+links:
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/nh%C3%A2n-nguy%E1%BB%85n-2b0a8a459/
+  - name: Email
+    url: mailto:nguyenhoangnhanwk@gmail.com
+#  - name: TryHackMe
+#    url: https://tryhackme.com/p/TEN_CUA_BAN
+
+# ------------------------------------------------------------
+#  CÁC MỤC. Thứ tự ở đây là thứ tự trên profile.
+#  Mục nào không có gì bên trong thì tự ẩn.
+#
+#  Mục dạng card dùng "items". Mỗi card có:
+#     name:    tên                          (bắt buộc)
+#     text:    mô tả, một câu hoặc nhiều dòng bắt đầu bằng dấu -   (có thể bỏ)
+#     time:    thời gian, ví dụ 2027        (có thể bỏ)
+#     status:  Planned, In progress, Done   (có thể bỏ)
+#     url:     link khi bấm vào card        (có thể bỏ)
+#
+#  Mục dạng công cụ dùng "tools". Icon tự tìm theo tên.
+# ------------------------------------------------------------
+sections:
+  - title: Experience
+    items:
+      - name: Intern at Kỹ Nguyên Số
+        time: 3 months
+        text:
+          - Built and worked through practice labs as my main job.
+          - Worked with Windows Server.
+          - Worked with pfSense, an open-source firewall and router.
+
+  - title: Courses
+    items:
+      - name: CCNA
+        text: Networking fundamentals, routing and switching. Course finished, exam not taken.
+        status: Finished
+      - name: MCSA
+        text: Windows Server administration.
+        status: In progress
+      - name: Pentesting at CyberJutsu
+        text: Learning how attacks work, so I know what to look for when defending.
+        status: In progress
+      - name: ELK Stack
+        text: "Elasticsearch, Logstash and Kibana: collecting, searching and visualising logs."
+        status: In progress
+
+  - title: What I've practised
+    items:
+      - name: Reading logs with Wazuh
+        text: "An open-source SIEM: it collects logs from many machines and raises alerts. I use it to practise the core SOC question: is this alert real?"
+      - name: Reading packets with Wireshark
+        text: "Capturing traffic and following it packet by packet. Logs tell you what a machine says happened; packets show what was actually sent."
+      - name: Guided labs on TryHackMe
+        text: Hands-on rooms where I practise security skills in a safe place to break things.
+
+  - title: Toolbox
+    tools:
+      Hands-on: [Wazuh, Wireshark, pfSense, Windows Server]
+      Practising on: [TryHackMe]
+      Still learning: [ELK Stack, Linux, Python, Bash, Nmap, Docker]
+      Networking: [TCP/IP, Routing, Switching, DNS, HTTP]
+
+  - title: Next labs
+    items:
+      - name: Mini SOC at home
+        status: Planned
+        text:
+          - Windows Server behind a pfSense firewall, with both sending logs to Wazuh.
+          - Cause some suspicious activity on purpose, then find it in the alerts.
+          - Write up each case, including what I missed.
+      - name: Packet case notes
+        status: Planned
+        text: "Short write-ups of packet captures in Wireshark: what I saw, what I checked, what I concluded."
+
+  - title: Education
+    items:
+      - name: FPT University
+        text: Information Security. Thesis defended, waiting for the diploma.
+
+  # Có chứng chỉ thì xóa dấu # ở đầu các dòng dưới (giữ khoảng trắng):
+  # - title: Certificates
+  #   items:
+  #     - name: Tên chứng chỉ
+  #       text: Nơi cấp
+  #       time: 2027
+  #       url: https://link-xac-minh

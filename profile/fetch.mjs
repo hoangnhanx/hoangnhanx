@@ -110,7 +110,7 @@ const data = {
     contributions: contributions.contributionCalendar.totalContributions,
     currentStreak,
     longestStreak,
-    longestStreakEndDate
+    longestStreakEndDate: longestEndDate
   },
   calendar: days,
   languages: [...languageBytes.values()].sort((a, b) => b.size - a.size),
